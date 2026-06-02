@@ -1,0 +1,4 @@
+# Either of these works — both import as "pygame".
+# Use pygame-ce if the classic pygame wheel fails to build on newer Python.
+pygame-ce>=2.5.0
+# pygame>=2.5.0
