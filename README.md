@@ -2,6 +2,8 @@
 
 Mini Mario Platformer is a beginner-friendly 2D platformer built with Python and Pygame. The player can run, jump, collect coins, avoid enemies, and reach the flag to win. This project demonstrates core game development concepts such as sprite movement, gravity, collision detection, scoring, and game state management.
 
+**[Play it in your browser](https://bargavisivaraman.github.io/mini-mario-platformer/)** (no install needed, runs via WebAssembly)
+
 ![Gameplay screenshot](screenshots/gameplay.png)
 
 ## Gameplay
@@ -24,6 +26,15 @@ Collect gold coins for points (10 each), avoid the purple patrolling enemies, an
 - **Score system** displayed live in the HUD
 - **Game states**: start screen with instructions, game over screen, and win screen
 - **No image assets required** — all sprites are drawn with Pygame primitives, so it runs anywhere
+
+## Play online
+
+The game is deployed to GitHub Pages and runs entirely in the browser:
+**https://bargavisivaraman.github.io/mini-mario-platformer/**
+
+It is compiled to WebAssembly with [pygbag](https://github.com/pygame-web/pygbag),
+and every push to `main` automatically rebuilds and redeploys it via GitHub Actions
+(see `.github/workflows/deploy.yml`).
 
 ## Requirements
 
