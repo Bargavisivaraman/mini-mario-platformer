@@ -93,6 +93,13 @@ class Player(pygame.sprite.Sprite):
                 elif self.vel_x < 0:                     # moving left
                     self.rect.left = platform.rect.right
 
+        # Keep the player inside the level bounds: walking past the left
+        # edge used to drop them off the ground strip to an invisible death.
+        if self.rect.left < 0:
+            self.rect.left = 0
+        elif self.rect.right > SCREEN_WIDTH:
+            self.rect.right = SCREEN_WIDTH
+
         # --- Gravity ---
         self.vel_y += GRAVITY
         # Clamp falling speed so we never tunnel through thin platforms.
