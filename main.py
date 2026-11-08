@@ -227,9 +227,23 @@ def build_level():
 # --------------------------------------------------------------------------- #
 # Text helpers
 # --------------------------------------------------------------------------- #
+_FONT_CACHE = {}
+
+
+def get_font(size):
+    """Return a cached font: building a SysFont every call is expensive,
+    and draw_text runs several times per frame (very noticeable in the
+    WebAssembly build)."""
+    font = _FONT_CACHE.get(size)
+    if font is None:
+        font = pygame.font.SysFont("Arial", size, bold=True)
+        _FONT_CACHE[size] = font
+    return font
+
+
 def draw_text(surface, text, size, x, y, color=WHITE, center=True):
     """Render a line of text and blit it to the surface."""
-    font = pygame.font.SysFont("Arial", size, bold=True)
+    font = get_font(size)
     rendered = font.render(text, True, color)
     rect = rendered.get_rect()
     if center:
